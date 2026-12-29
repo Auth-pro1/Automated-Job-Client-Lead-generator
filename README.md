@@ -120,21 +120,27 @@ An automated job and client lead generation system built with **n8n**. It discov
 
 ## Selected Code Snippets
 
-The following examples illustrate key implementation patterns used in the system.
+The following examples highlight selected JavaScript implementation patterns used in the system.
 
 Full workflow exports, credentials, personal search queries and other sensitive configuration details are intentionally excluded.
 
 ### 1. URL Normalization
 
-Removes common tracking parameters and URL fragments to produce more consistent URLs for comparison and deduplication.
+Removes common tracking parameters and URL fragments to produce consistent URLs for comparison and deduplication.
+
+[View URL Normalization (JSON)](./code-snippets/01-url-normalization.json)
 
 ### 2. Two-Layer Deduplication
 
 Compares incoming candidates against previously recorded database entries and duplicates within the current processing batch.
 
+[View Two-Layer Deduplication (JSON)](./code-snippets/02-two-layer-deduplication.json)
+
 ### 3. Digest Ranking and Result Capping
 
 Ranks qualified opportunities using combined match and confidence scores, then limits the output to the top eight results.
+
+[View Digest Ranking and Result Capping (JSON)](./code-snippets/03-digest-ranking-top-8.json)
 
 ---
 
