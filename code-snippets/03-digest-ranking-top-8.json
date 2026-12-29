@@ -1,0 +1,13 @@
+{
+  "title": "Digest ranking and top-8 result cap",
+  "language": "javascript",
+  "type": "sanitized_documentation_snippet",
+  "purpose": "Rank qualified leads using match_score plus confidence_score, retain the eight highest-scoring items, and attach digest position metadata.",
+  "code": "const rankedItems = items\n  .map((item) => {\n    const matchScore = Number(item.json.match_score) || 0;\n    const confidenceScore = Number(item.json.confidence_score) || 0;\n\n    return {\n      ...item,\n      _rankingScore: matchScore + confidenceScore\n    };\n  })\n  .sort((a, b) => b._rankingScore - a._rankingScore)\n  .slice(0, 8);\n\nconst totalInDigest = rankedItems.length;\n\nreturn rankedItems.map((item, index) => {\n  const { _rankingScore, ...cleanItem } = item;\n\n  return {\n    json: {\n      ...cleanItem.json,\n      rank_in_digest: index + 1,\n      total_in_digest: totalInDigest\n    }\n  };\n});",
+  "notes": [
+    "The ranking score is the sum of match_score and confidence_score.",
+    "The digest is capped at eight items after sorting.",
+    "The temporary ranking field is removed from the output.",
+    "This is a sanitized code example for the repository, not an exported n8n workflow."
+  ]
+}

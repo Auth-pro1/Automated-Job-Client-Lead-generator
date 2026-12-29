@@ -1,0 +1,11 @@
+{
+  "title": "URL normalization and tracking-parameter removal",
+  "language": "javascript",
+  "type": "sanitized_documentation_snippet",
+  "purpose": "Normalize URLs before comparison so tracking parameters and fragments do not create false duplicates.",
+  "code": "function normalizeUrl(rawUrl) {\n  if (!rawUrl || typeof rawUrl !== 'string') return '';\n\n  try {\n    const url = new URL(rawUrl.trim());\n\n    // Fragments do not identify a different web page for lead deduplication.\n    url.hash = '';\n\n    // Remove common tracking and referral parameters.\n    for (const key of [...url.searchParams.keys()]) {\n      const normalizedKey = key.toLowerCase();\n\n      if (\n        normalizedKey.startsWith('utm_') ||\n        ['ref', 'source', 'fbclid', 'gclid'].includes(normalizedKey)\n      ) {\n        url.searchParams.delete(key);\n      }\n    }\n\n    // Remove a trailing slash from non-root paths for consistent comparison.\n    if (url.pathname.length > 1) {\n      url.pathname = url.pathname.replace(/\\/+$/, '');\n    }\n\n    return url.toString();\n  } catch {\n    return rawUrl.trim();\n  }\n}",
+  "notes": [
+    "Use the normalized URL consistently in later deduplication steps.",
+    "This is a sanitized code example for the repository, not an exported n8n workflow."
+  ]
+}

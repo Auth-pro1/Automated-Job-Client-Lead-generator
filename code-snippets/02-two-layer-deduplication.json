@@ -1,0 +1,13 @@
+{
+  "title": "Two-layer lead deduplication",
+  "language": "javascript",
+  "type": "sanitized_documentation_snippet",
+  "purpose": "Remove leads already stored in database history and duplicates appearing more than once in the current batch.",
+  "code": "// Expected inputs:\n// - incomingItems: the current batch of candidate leads\n// - historicalItems: rows returned by the database query for previously seen leads\n//\n// Map the URL field names below to the fields used by your workflow.\n\nconst getUrl = (item) =>\n  item.json.normalized_url ||\n  item.json.job_url ||\n  item.json.url ||\n  '';\n\nconst seenSet = new Set(\n  historicalItems\n    .map(getUrl)\n    .filter(Boolean)\n    .map((url) => normalizeUrl(url))\n);\n\nconst batchSeen = new Set();\nconst fresh = [];\n\nfor (const item of incomingItems) {\n  const normalizedUrl = normalizeUrl(getUrl(item));\n\n  if (!normalizedUrl) continue;\n  if (seenSet.has(normalizedUrl)) continue;\n  if (batchSeen.has(normalizedUrl)) continue;\n\n  batchSeen.add(normalizedUrl);\n\n  fresh.push({\n    json: {\n      ...item.json,\n      normalized_url: normalizedUrl\n    }\n  });\n}\n\nreturn fresh;",
+  "notes": [
+    "Layer 1 checks historical URLs returned from the seen_leads database table.",
+    "Layer 2 checks duplicates within the current incoming batch.",
+    "The input variable names and URL field mapping are explanatory placeholders; align them with the actual n8n Code node inputs.",
+    "This is a sanitized code example for the repository, not an exported n8n workflow."
+  ]
+}
